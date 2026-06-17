@@ -1,7 +1,4 @@
 package com.lcwc.electronic.store.dtos;
-
-import jakarta.persistence.Column;
-import jakarta.persistence.Id;
 import lombok.*;
 
 @AllArgsConstructor
@@ -10,7 +7,6 @@ import lombok.*;
 @Setter
 @ToString
 public class ProductDto {
-
     private String productId;
     private String title;
     private String description;

@@ -31,32 +31,14 @@ public class UserServiceImpl implements UserService {
     @Autowired
     private ModelMapper mapper;
 
-//    @Autowired
-//    private PasswordEncoder passwordEncoder;
-//
-//    @Autowired
-//    private RoleRespository roleRespository;
-
     @Override
     public UserDto createUser(UserDto userDto) {
         // generate unique id in string format
         String userId =UUID.randomUUID().toString();
         userDto.setUserId(userId);
-
-
         //dto-.ko convart kar rha hai entity ke andar
         User user = dtoToEntity(userDto);
-        //password encode kar diya
-       // user.setPassword(passwordEncoder.encode(user.getPassword()));
 
-//        //get the normal role
-//        Role role = new Role();
-//        role.setRoleId(UUID.randomUUID().toString());
-//        role.setName("ROLE_NORMAL");
-//        Role roleNormal = roleRespository.findByName("ROLE_NORMAL").orElse(role);
-
-
-//user.setRoles(Arrays.asList());
         //entity ko convart kar rha hai dto ke ander
         User savedUser = userRepository.save(user);
         //entity --> dto
@@ -74,9 +56,6 @@ public class UserServiceImpl implements UserService {
         user.setPassword(userDto.getPassword());
         user.setImageName(userDto.getImageName());
 
-        // assigin normal role to user
-        // by detail jo bhi api se user banega usko hum normal user banayege
-
         //save data
         User updateduser =userRepository.save(user);
         UserDto updatedDto =entityToDto(updateduser);
@@ -87,9 +66,8 @@ public class UserServiceImpl implements UserService {
     @Override
     public void deleteUser(String userId) {
         User user =userRepository.findById(userId).orElseThrow(() -> new ResourceNotFoundException("User not found with given id"));
-// delete user
+         // delete user
         userRepository.delete(user);
-
     }
 
     @Override
@@ -137,9 +115,7 @@ public class UserServiceImpl implements UserService {
 //                .imageName(savedUser.getImageName()).build();
 
         return mapper.map(savedUser,UserDto.class);
-
     }
-
     private User dtoToEntity(UserDto userDto){
 
 //        User user = User.builder()

@@ -38,7 +38,6 @@ public class UserController {
 
     private Logger logger = LoggerFactory.getLogger(UserController.class);
 
-
     //create
     @PostMapping
     public ResponseEntity<UserDto> createUser(@Valid @RequestBody UserDto userDto) {
@@ -62,8 +61,6 @@ public class UserController {
         userService.deleteUser(userId);
         ApiResponseMessage message = ApiResponseMessage.builder().message("User is deleted Successfully").success(true).status(HttpStatus.OK).build();
         return new ResponseEntity<>(message, HttpStatus.OK);
-
-
     }
 
     //Get all

@@ -26,22 +26,3 @@ public class Helper {
 
 
 }
-//        ModelMapper mapper = new ModelMapper();
-//
-//        List<V> dtoList = page.getContent()
-//                .stream()
-//                .map(object -> mapper.map(object, type))
-//                .collect(Collectors.toList());
-//
-//        PageableResponse<V> response = new PageableResponse<>();
-//
-//        response.setContent(dtoList);
-//        response.setPageNumber(page.getNumber());
-//        response.setPageSize(page.getSize());
-//        response.setTotalElements(page.getTotalElements());
-//        response.setTotalPages(page.getTotalPages());
-//}
-//}
-//        response.setLastPage(page.isLast());
-//
-//        return response;

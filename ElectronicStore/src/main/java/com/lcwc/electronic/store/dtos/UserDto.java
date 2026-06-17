@@ -14,15 +14,10 @@ import lombok.*;
 @Builder
 
 public class UserDto {
-
     private String userId;
-
     @Size(min = 3, max = 16, message = "Invalid Name !!")// vaildasn kiye hai
     private String name;
-
-    //@Email(message = "Invalid User Email !!" )
-    //@Pattern(regexp = "^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+$", message = "Invalid email")
-   @NotBlank(message = "Email is required")
+      @NotBlank(message = "Email is required")
     private String email;
 
     @NotBlank(message = "Password is required")
@@ -33,9 +28,6 @@ public class UserDto {
 
     @NotBlank(message = "write something about Yourself")
     private String about;
-
-   // private List<RoleDto> roles;
-
     //@pattern
 
     //@Costom

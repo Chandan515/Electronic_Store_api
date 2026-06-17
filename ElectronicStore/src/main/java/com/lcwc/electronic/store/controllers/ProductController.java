@@ -4,7 +4,6 @@ import com.lcwc.electronic.store.dtos.ApiResponseMessage;
 import com.lcwc.electronic.store.dtos.ImageResponse;
 import com.lcwc.electronic.store.dtos.PageableResponse;
 import com.lcwc.electronic.store.dtos.ProductDto;
-import com.lcwd.electronic.store.dtos.*;
 import com.lcwc.electronic.store.servies.FileService;
 import com.lcwc.electronic.store.servies.ProductService;
 import jakarta.servlet.http.HttpServletResponse;
@@ -31,104 +30,93 @@ public class ProductController {
 
     @Value("${product.image.path}")
     private String imagePath;
+
     //create
     @PostMapping
-    public ResponseEntity<ProductDto> createProduct(@RequestBody ProductDto productDto ){
-        ProductDto createProduct  = productService.create(productDto);
+    public ResponseEntity<ProductDto> createProduct(@RequestBody ProductDto productDto) {
+        ProductDto createProduct = productService.create(productDto);
         return new ResponseEntity<>(createProduct, HttpStatus.CREATED);
     }
 
     // update
     @PutMapping("/{productId}")
-    public ResponseEntity<ProductDto> updateProduct(@PathVariable String productId, @RequestBody ProductDto productDto ) {
+    public ResponseEntity<ProductDto> updateProduct(@PathVariable String productId, @RequestBody ProductDto productDto) {
         ProductDto updatedProduct = productService.update(productDto, productId);
         return new ResponseEntity<>(updatedProduct, HttpStatus.OK);
     }
-        // delete
+
+    // delete
     @DeleteMapping("/{productId}")
-        public ResponseEntity<ApiResponseMessage> delete(@PathVariable String productId){
+    public ResponseEntity<ApiResponseMessage> delete(@PathVariable String productId) {
         productService.delete((productId));
-            ApiResponseMessage responseMessage = ApiResponseMessage.builder().message("Product is deleted successfully !!").status(HttpStatus.OK).success(true).build();
-          return new ResponseEntity<>(responseMessage, HttpStatus.OK);
-        }
+        ApiResponseMessage responseMessage = ApiResponseMessage.builder().message("Product is deleted successfully !!").status(HttpStatus.OK).success(true).build();
+        return new ResponseEntity<>(responseMessage, HttpStatus.OK);
+    }
 
-
-        // get single
-@GetMapping("/{productId}")
-    public ResponseEntity<ProductDto> getProduct(@RequestBody String productId ){
-        ProductDto productDto  = productService.get(productId);
+    // get single
+    @GetMapping("/{productId}")
+    public ResponseEntity<ProductDto> getProduct(@RequestBody String productId) {
+        ProductDto productDto = productService.get(productId);
         return new ResponseEntity<>(productDto, HttpStatus.CREATED);
     }
 
     // get all
     @GetMapping
-    public  ResponseEntity<PageableResponse<ProductDto>> getAll(
-            @RequestParam(value = "pageNumber",defaultValue = "0",required = false) int pageNumber,
-            @RequestParam(value = "pageSize",defaultValue = "10",required = false) int pageSize,
-            @RequestParam(value = "sortBy",defaultValue = "title",required = false) String sortBy,
-            @RequestParam(value = "sortDir",defaultValue = "asc",required = false) String sortDir
-    ){
+    public ResponseEntity<PageableResponse<ProductDto>> getAll(
+            @RequestParam(value = "pageNumber", defaultValue = "0", required = false) int pageNumber,
+            @RequestParam(value = "pageSize", defaultValue = "10", required = false) int pageSize,
+            @RequestParam(value = "sortBy", defaultValue = "title", required = false) String sortBy,
+            @RequestParam(value = "sortDir", defaultValue = "asc", required = false) String sortDir
+    ) {
         PageableResponse<ProductDto> pageableResponse = productService.getAll(pageNumber, pageSize, sortBy, sortDir);
-        return new ResponseEntity<>(pageableResponse,HttpStatus.OK);
-
+        return new ResponseEntity<>(pageableResponse, HttpStatus.OK);
     }
 
-        //get all live
-        @GetMapping("/live")
-        public  ResponseEntity<PageableResponse<ProductDto>> getAllLive(
-                @RequestParam(value = "pageNumber",defaultValue = "0",required = false) int pageNumber,
-                @RequestParam(value = "pageSize",defaultValue = "10",required = false) int pageSize,
-                @RequestParam(value = "sortBy",defaultValue = "title",required = false) String sortBy,
-                @RequestParam(value = "sortDir",defaultValue = "asc",required = false) String sortDir
-        ){
-            PageableResponse<ProductDto> pageableResponse = productService.getaAllLive(pageNumber, pageSize, sortBy, sortDir);
-            return new ResponseEntity<>(pageableResponse,HttpStatus.OK);
+    //get all live
+    @GetMapping("/live")
+    public ResponseEntity<PageableResponse<ProductDto>> getAllLive(
+            @RequestParam(value = "pageNumber", defaultValue = "0", required = false) int pageNumber,
+            @RequestParam(value = "pageSize", defaultValue = "10", required = false) int pageSize,
+            @RequestParam(value = "sortBy", defaultValue = "title", required = false) String sortBy,
+            @RequestParam(value = "sortDir", defaultValue = "asc", required = false) String sortDir
+    ) {
+        PageableResponse<ProductDto> pageableResponse = productService.getaAllLive(pageNumber, pageSize, sortBy, sortDir);
+        return new ResponseEntity<>(pageableResponse, HttpStatus.OK);
+    }
 
-        }
+    // search all
+    @GetMapping("/search/query")
+    public ResponseEntity<PageableResponse<ProductDto>> searchProduct(
+            @PathVariable String query,
+            @RequestParam(value = "pageNumber", defaultValue = "0", required = false) int pageNumber,
+            @RequestParam(value = "pageSize", defaultValue = "10", required = false) int pageSize,
+            @RequestParam(value = "sortBy", defaultValue = "title", required = false) String sortBy,
+            @RequestParam(value = "sortDir", defaultValue = "asc", required = false) String sortDir
+    ) {
+        PageableResponse<ProductDto> pageableResponse = productService.searchByTitle(query, pageNumber, pageSize, sortBy, sortDir);
+        return new ResponseEntity<>(pageableResponse, HttpStatus.OK);
+    }
 
-        // search all
-        @GetMapping("/search/query")
-        public  ResponseEntity<PageableResponse<ProductDto>> searchProduct(
-                @PathVariable String query,
-                @RequestParam(value = "pageNumber",defaultValue = "0",required = false) int pageNumber,
-                @RequestParam(value = "pageSize",defaultValue = "10",required = false) int pageSize,
-                @RequestParam(value = "sortBy",defaultValue = "title",required = false) String sortBy,
-                @RequestParam(value = "sortDir",defaultValue = "asc",required = false) String sortDir
-        ){
-            PageableResponse<ProductDto> pageableResponse = productService.searchByTitle( query,pageNumber, pageSize, sortBy, sortDir);
-            return new ResponseEntity<>(pageableResponse,HttpStatus.OK);
-
-        }
-
-        //upload image
+    //upload image
     @PostMapping("/image/{productId}")
     public ResponseEntity<ImageResponse> uploadProductImage(
             @PathVariable String productId,
-            @RequestParam("productImage")MultipartFile image
-            ) throws IOException {
-       String fileName = fileService.uploadImage(image,imagePath);
+            @RequestParam("productImage") MultipartFile image
+    ) throws IOException {
+        String fileName = fileService.uploadImage(image, imagePath);
         ProductDto productDto = productService.get(productId);
         productDto.setProductImageName(fileName);
         ProductDto updatedProduct = productService.update(productDto, productId);
         ImageResponse response = ImageResponse.builder().imageName(updatedProduct.getProductImageName()).message("Product image is successfully uploaded !! ").status(HttpStatus.CREATED).success(true).build();
-        return new ResponseEntity<>(response,HttpStatus.CREATED);
+        return new ResponseEntity<>(response, HttpStatus.CREATED);
     }
 
-
-        //serve image
-
-        @GetMapping(value = "/image{productId}")
-        public void serveUserImage(@PathVariable String productId, HttpServletResponse response) throws IOException {
-            ProductDto productDto = productService.get(productId);
-            InputStream resource = fileService.getResource(imagePath, productDto.getProductImageName());
-            response.setContentType(MediaType.IMAGE_JPEG_VALUE);
-            StreamUtils.copy(resource,response.getOutputStream());
-        }
-
-
-
-
-
-
-
+    //serve image
+    @GetMapping(value = "/image{productId}")
+    public void serveUserImage(@PathVariable String productId, HttpServletResponse response) throws IOException {
+        ProductDto productDto = productService.get(productId);
+        InputStream resource = fileService.getResource(imagePath, productDto.getProductImageName());
+        response.setContentType(MediaType.IMAGE_JPEG_VALUE);
+        StreamUtils.copy(resource, response.getOutputStream());
+    }
 }

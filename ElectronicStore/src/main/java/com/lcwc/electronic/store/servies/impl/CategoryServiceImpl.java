@@ -5,7 +5,6 @@ import com.lcwc.electronic.store.entities.Category;
 import com.lcwc.electronic.store.execeptions.ResourceNotFoundException;
 import com.lcwc.electronic.store.repositories.CategoryRepository;
 import com.lcwc.electronic.store.servies.CategoryService;
-//import lombok.experimental.Helper;
 import com.lcwc.electronic.store.helper.Helper;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -40,11 +39,9 @@ public class CategoryServiceImpl implements CategoryService {
 
     @Override
     public CategoryDto update(CategoryDto categoryDto, String categroyId) {
-
        //get category of given id
         Category category = categoryRepository.findById(categroyId).orElseThrow(() -> new ResourceNotFoundException("Category not found given id !!"));
         //update category details
-
         category.setTitle(categoryDto.getTitle());
         category.setDescription(categoryDto.getDescription());
         category.setCoverImage(categoryDto.getCoverImage());

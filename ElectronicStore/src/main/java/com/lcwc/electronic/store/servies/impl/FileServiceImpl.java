@@ -1,6 +1,4 @@
 package com.lcwc.electronic.store.servies.impl;
-
-//import com.lcwd.electronic.store.execeptions.BadApiRequestException;
 import com.lcwc.electronic.store.execeptions.BadApiRequestException;
 import com.lcwc.electronic.store.servies.FileService;
 import org.slf4j.LoggerFactory;
